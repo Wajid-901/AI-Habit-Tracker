@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment variables / secrets — never commit .env files.
+# .env.example stays tracked (documents the contract).
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Agent task artifacts (internal workflow files — never commit)
+.agents/
+
+# Deployment docs (local reference only)
+DEPLOY.md
+
+# Frontend build output (nested path)
+frontend/ai-habit-tracker/dist/
+frontend/ai-habit-tracker/node_modules/
+
+# Backend node_modules (nested path — belt and braces)
+backend/node_modules/

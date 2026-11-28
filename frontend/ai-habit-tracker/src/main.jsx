@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
+import { Analytics } from "@vercel/analytics/react";
 import { registerSW } from "virtual:pwa-register";
 import { startKeepAlive } from "./utils/keepAlive.js";
 import "./index.css";
@@ -26,6 +27,7 @@ createRoot(document.getElementById("root")).render(
       <ThemeProvider>
         <AuthProvider>
           <App />
+          <Analytics />
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

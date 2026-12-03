@@ -44,7 +44,7 @@ export default function Landing() {
   if (user) return <Navigate to="/dashboard" replace />;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
@@ -100,7 +100,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex justify-center lg:-mr-36 overflow-hidden lg:overflow-visible">
+          <div className="lg:col-span-4 flex justify-center lg:-mr-36">
             <OrbitingHabits />
           </div>
         </div>

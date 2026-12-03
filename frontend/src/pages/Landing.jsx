@@ -44,7 +44,7 @@ export default function Landing() {
   if (user) return <Navigate to="/dashboard" replace />;
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen">
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
@@ -69,9 +69,9 @@ export default function Landing() {
         </nav>
       </header>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-16 pb-16 overflow-x-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
-          <div className="lg:col-span-8 text-center lg:text-left">
+      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-16 pb-16 overflow-x-hidden">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <div className="lg:col-span-8 text-center lg:text-left order-2 lg:order-1">
             <div className="inline-flex items-center gap-1.5 chip mb-5 bg-brand-500/15 text-brand-700 dark:text-brand-300">
               <Sparkles size={12} />
               AI-powered habit coach
@@ -100,7 +100,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex justify-center lg:-mr-36">
+          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:-mr-36">
             <OrbitingHabits />
           </div>
         </div>

@@ -24,9 +24,9 @@ const HABITS = [
 ];
 
 const ORBITS = {
-  outer: { inset: "0%", duration: 32, planetPct: "11.5%" },
-  middle: { inset: "18%", duration: 24, planetPct: "10%" },
-  inner: { inset: "36%", duration: 18, planetPct: "8.8%" },
+  outer: { inset: "0%", duration: 32, planet: 52 },
+  middle: { inset: "18%", duration: 24, planet: 46 },
+  inner: { inset: "36%", duration: 18, planet: 40 },
 };
 
 const STARS = Array.from({ length: 14 }, () => ({
@@ -59,7 +59,7 @@ export default function OrbitingHabits() {
     : "radial-gradient(circle, rgba(251,191,36,0.22), transparent 70%)";
 
   return (
-    <div className="relative mx-auto w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[460px] lg:h-[460px] p-3 sm:p-0">
+    <div className="relative mx-auto w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[460px] lg:h-[460px]">
       {/* twinkling stars */}
       {STARS.map((s, i) => (
         <span
@@ -122,10 +122,10 @@ export default function OrbitingHabits() {
             }}
           >
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-md glass-strong"
+              className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl flex items-center justify-center backdrop-blur-md glass-strong"
               style={{
-                width: o.planetPct,
-                height: o.planetPct,
+                width: o.planet,
+                height: o.planet,
                 background: `${h.color}33`,
                 borderColor: `${h.color}55`,
                 boxShadow: `0 8px 28px ${h.color}55, 0 0 0 1px ${h.color}33`,
@@ -133,7 +133,7 @@ export default function OrbitingHabits() {
                 animation: `${h.reverse ? "orbit" : "orbit-reverse"} ${o.duration}s linear ${h.delay}s infinite`,
               }}
             >
-              <Icon className="w-[46%] h-[46%]" />
+              <Icon size={o.planet * 0.45} />
             </div>
           </div>
         );

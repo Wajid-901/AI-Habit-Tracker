@@ -44,41 +44,39 @@ export default function Landing() {
   if (user) return <Navigate to="/dashboard" replace />;
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <header className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
-            <Sparkles size={17} />
+    <div className="min-h-screen">
+      <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
+            <Sparkles size={18} />
           </div>
-          <span className="font-semibold text-base sm:text-lg truncate">
-            AI Habit Tracker
-          </span>
+          <span className="font-semibold text-lg">AI Habit Tracker</span>
         </div>
-        <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <nav className="flex items-center gap-2">
           <button
             onClick={toggle}
-            className="btn-ghost p-2 sm:p-2.5"
+            className="btn-ghost p-2.5"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <Link to="/login" className="btn-ghost text-xs sm:text-sm px-2.5 sm:px-3">
+          <Link to="/login" className="btn-ghost">
             Log in
           </Link>
-          <Link to="/register" className="btn-primary text-xs sm:text-sm px-3 sm:px-4 py-2">
+          <Link to="/register" className="btn-primary">
             Get started
           </Link>
         </nav>
       </header>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 md:pt-16 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-6 items-center">
-          <div className="lg:col-span-8 text-center lg:text-left">
-            <div className="inline-flex items-center gap-1.5 chip mb-4 sm:mb-5 bg-brand-500/15 text-brand-700 dark:text-brand-300">
+      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-16 pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <div className="lg:col-span-8 text-center lg:text-left order-2 lg:order-1">
+            <div className="inline-flex items-center gap-1.5 chip mb-5 bg-brand-500/15 text-brand-700 dark:text-brand-300">
               <Sparkles size={12} />
               AI-powered habit coach
             </div>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08]">
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.08]">
               Build habits that stick,
               <br />
               with an AI that actually{" "}
@@ -87,22 +85,22 @@ export default function Landing() {
               </span>
               .
             </h1>
-            <p className="mt-4 sm:mt-5 text-soft text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <p className="mt-5 text-soft text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
               Track your habits, watch your streaks grow, and let AI turn your
               data into real encouragement — not generic motivation.
             </p>
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <Link to="/register" className="btn-primary px-5 py-3 text-sm sm:text-base">
+            <div className="mt-8 flex items-center justify-center lg:justify-start gap-3">
+              <Link to="/register" className="btn-primary px-5 py-3 text-base">
                 Start free
                 <ArrowRight size={16} />
               </Link>
-              <Link to="/login" className="btn-secondary px-5 py-3 text-sm sm:text-base">
+              <Link to="/login" className="btn-secondary px-5 py-3 text-base">
                 I have an account
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex justify-center lg:-mr-36 pt-2 lg:pt-0">
+          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:-mr-36">
             <OrbitingHabits />
           </div>
         </div>

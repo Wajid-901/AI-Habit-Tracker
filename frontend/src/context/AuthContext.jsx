@@ -85,8 +85,9 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    setUser(null);
-    window.location.href = "/"; // always land on the homepage after logout
+    // Navigate directly without clearing React state first so ProtectedRoute
+    // does not flash /login before the browser loads "/".
+    window.location.replace("/");
   };
 
   const updateUser = (u) => {

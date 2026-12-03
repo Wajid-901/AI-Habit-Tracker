@@ -1,34 +1,31 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Sparkles, Sun, Moon } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
+import GoogleAuthButton from "../components/GoogleAuthButton.jsx";
 
-export default function Register() {
-  const { user, register } = useAuth();
+export default function Login() {
+  const { user, login } = useAuth();
   const { theme, toggle } = useTheme();
+  const loc = useLocation();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (user) return <Navigate to="/dashboard" replace />;
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-
   const submit = async (e) => {
     e.preventDefault();
     setErr("");
-    if (form.password.length < 6) {
-      setErr("Password must be at least 6 characters");
-      return;
-    }
     setLoading(true);
     try {
-      await register(form.name, form.email, form.password);
-      navigate("/dashboard", { replace: true });
+      await login(email, password);
+      navigate(loc.state?.from || "/dashboard", { replace: true });
     } catch (e) {
-      setErr(e.response?.data?.message || "Registration failed");
+      setErr(e.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -55,33 +52,23 @@ export default function Register() {
           <span className="font-semibold text-lg">AI Habit Tracker</span>
         </Link>
 
-        <div className="card p-7">
-          <h1 className="text-2xl font-semibold">Create your account</h1>
+        <div className="card p-5 sm:p-7">
+          <h1 className="text-2xl font-semibold">Welcome back</h1>
           <p className="text-sm text-muted mt-1">
-            Free forever. Takes 30 seconds.
+            Log in to continue your streaks.
           </p>
 
           <form onSubmit={submit} className="mt-6 space-y-4">
-            <div>
-              <label className="label">Name</label>
-              <input
-                className="input"
-                value={form.name}
-                onChange={set("name")}
-                placeholder="Your name"
-                required
-                autoFocus
-              />
-            </div>
             <div>
               <label className="label">Email</label>
               <input
                 className="input"
                 type="email"
-                value={form.email}
-                onChange={set("email")}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 required
+                autoFocus
               />
             </div>
             <div>
@@ -89,9 +76,9 @@ export default function Register() {
               <input
                 className="input"
                 type="password"
-                value={form.password}
-                onChange={set("password")}
-                placeholder="At least 6 characters"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
                 required
               />
             </div>
@@ -105,14 +92,28 @@ export default function Register() {
               className="btn-primary w-full py-3"
               disabled={loading}
             >
-              {loading ? "Creating account..." : "Create account"}
+              {loading ? "Signing in..." : "Sign in"}
             </button>
           </form>
 
+          <div className="my-5 flex items-center gap-3 text-xs text-muted">
+            <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+            <span>or</span>
+            <div className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+          </div>
+
+          <GoogleAuthButton
+            disabled={loading}
+            onError={setErr}
+            onSuccess={() =>
+              navigate(loc.state?.from || "/dashboard", { replace: true })
+            }
+          />
+
           <div className="text-center mt-5 text-sm text-soft">
-            Already have an account?{" "}
-            <Link to="/login" className="text-brand-600 dark:text-brand-300 font-medium">
-              Log in
+            Don't have an account?{" "}
+            <Link to="/register" className="text-brand-600 dark:text-brand-300 font-medium">
+              Create one
             </Link>
           </div>
         </div>

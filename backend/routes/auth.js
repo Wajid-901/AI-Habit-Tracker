@@ -1,11 +1,18 @@
 import express from "express";
-import { login, register, me, updateProfile } from "../controllers/authController.js";
+import {
+  login,
+  register,
+  googleAuth,
+  me,
+  updateProfile,
+} from "../controllers/authController.js";
 import { protect } from "../middleware/auth.js";
 
 const router = express.Router();
 
 router.post("/register", register);
 router.post("/login", login);
+router.post("/google", googleAuth);
 router.get("/me", protect, me);
 router.put("/profile", protect, updateProfile);
 

@@ -17,6 +17,7 @@
     "axios": "^1.7.2",
     "canvas-confetti": "^1.9.3",
     "date-fns": "^3.6.0",
+    "firebase": "^13.4.0",
     "lucide-react": "^0.411.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",

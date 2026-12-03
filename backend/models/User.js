@@ -19,8 +19,21 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      required: true,
+      required: function () {
+        return this.authProvider !== "google";
+      },
       minlength: 6,
+    },
+
+    authProvider: {
+      type: String,
+      enum: ["local", "google"],
+      default: "local",
+    },
+
+    googleId: {
+      type: String,
+      default: null,
     },
 
     avatar: {
@@ -50,7 +63,7 @@ const userSchema = new mongoose.Schema(
 
 // Hash password before saving
 userSchema.pre("save", async function () {
-  if (!this.isModified("password")) return;
+  if (!this.isModified("password") || !this.password) return;
 
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
@@ -58,6 +71,7 @@ userSchema.pre("save", async function () {
 
 // Compare entered password with hashed password
 userSchema.methods.matchPassword = async function (plainPassword) {
+  if (!this.password) return false;
   return await bcrypt.compare(plainPassword, this.password);
 };
 

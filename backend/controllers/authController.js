@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { getFirebaseAuth } from "../config/firebaseAdmin.js";
 
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -77,7 +78,19 @@ export const login = async (req, res) => {
     });
 
     // Check credentials
-    if (!user || !(await user.matchPassword(password))) {
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    if (!user.password && user.authProvider === "google") {
+      return res.status(401).json({
+        message: "This account uses Google Sign-In. Please continue with Google.",
+      });
+    }
+
+    if (!(await user.matchPassword(password))) {
       return res.status(401).json({
         message: "Invalid email or password",
       });
@@ -97,6 +110,79 @@ export const login = async (req, res) => {
     });
   } catch (err) {
     console.error(err);
+
+    res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
+export const googleAuth = async (req, res) => {
+  try {
+    const { idToken, timeZone } = req.body;
+
+    if (!idToken) {
+      return res.status(400).json({
+        message: "Firebase ID token is required",
+      });
+    }
+
+    const firebaseAuth = getFirebaseAuth();
+    if (!firebaseAuth) {
+      return res.status(503).json({
+        message: "Firebase Google authentication is not configured on the server",
+      });
+    }
+
+    const decoded = await firebaseAuth.verifyIdToken(idToken);
+
+    if (!decoded.email || !decoded.email_verified) {
+      return res.status(401).json({
+        message: "Google account email is not verified",
+      });
+    }
+
+    const email = decoded.email.toLowerCase();
+    const displayName = decoded.name?.trim() || email.split("@")[0];
+
+    let user = await User.findOne({ email });
+
+    if (user) {
+      let dirty = false;
+      if (!user.googleId) {
+        user.googleId = decoded.uid;
+        dirty = true;
+      }
+      if (timeZone && user.timeZone !== timeZone) {
+        user.timeZone = timeZone;
+        dirty = true;
+      }
+      if (dirty) await user.save();
+    } else {
+      user = await User.create({
+        name: displayName,
+        email,
+        authProvider: "google",
+        googleId: decoded.uid,
+        avatar: decoded.picture || displayName.charAt(0).toUpperCase(),
+        timeZone,
+      });
+    }
+
+    const token = signToken(user._id);
+
+    res.status(200).json({
+      user,
+      token,
+    });
+  } catch (err) {
+    console.error("Google auth error:", err);
+
+    if (err.code?.startsWith("auth/")) {
+      return res.status(401).json({
+        message: "Invalid or expired Google session. Please try again.",
+      });
+    }
 
     res.status(500).json({
       message: "Internal Server Error",

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios.js";
+import { signInWithGoogle } from "../config/firebase.js";
 
 const AuthContext = createContext(null);
 const getTimeZone = () =>
@@ -46,16 +47,20 @@ export const AuthProvider = ({ children }) => {
     syncUser();
   }, []);
 
+  const persistSession = ({ token, user: nextUser }) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(nextUser));
+    setUser(nextUser);
+    return nextUser;
+  };
+
   const login = async (email, password) => {
     const res = await api.post("/auth/login", {
       email,
       password,
       timeZone: getTimeZone(),
     });
-    localStorage.setItem("token", res.data.token);
-    localStorage.setItem("user", JSON.stringify(res.data.user));
-    setUser(res.data.user);
-    return res.data.user;
+    return persistSession(res.data);
   };
 
   const register = async (name, email, password) => {
@@ -65,10 +70,16 @@ export const AuthProvider = ({ children }) => {
       password,
       timeZone: getTimeZone(),
     });
-    localStorage.setItem("token", res.data.token);
-    localStorage.setItem("user", JSON.stringify(res.data.user));
-    setUser(res.data.user);
-    return res.data.user;
+    return persistSession(res.data);
+  };
+
+  const loginWithGoogle = async () => {
+    const idToken = await signInWithGoogle();
+    const res = await api.post("/auth/google", {
+      idToken,
+      timeZone: getTimeZone(),
+    });
+    return persistSession(res.data);
   };
 
   const logout = () => {
@@ -85,7 +96,15 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, register, logout, updateUser }}
+      value={{
+        user,
+        loading,
+        login,
+        register,
+        loginWithGoogle,
+        logout,
+        updateUser,
+      }}
     >
       {children}
     </AuthContext.Provider>

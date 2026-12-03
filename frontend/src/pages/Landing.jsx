@@ -69,9 +69,9 @@ export default function Landing() {
         </nav>
       </header>
 
-      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-16 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          <div className="lg:col-span-8 text-center lg:text-left order-2 lg:order-1">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-16 pb-16 overflow-x-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+          <div className="lg:col-span-8 text-center lg:text-left">
             <div className="inline-flex items-center gap-1.5 chip mb-5 bg-brand-500/15 text-brand-700 dark:text-brand-300">
               <Sparkles size={12} />
               AI-powered habit coach
@@ -100,7 +100,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:-mr-36">
+          <div className="lg:col-span-4 flex justify-center lg:-mr-36 overflow-hidden lg:overflow-visible">
             <OrbitingHabits />
           </div>
         </div>
